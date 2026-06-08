@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Nayomi Belgian French Tacos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #ff8c00;
+            --dark-orange: #e67e00;
+            --black: #1a1a1a;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--black);
+            background-image: repeating-linear-gradient(90deg, #ffc400 0px, #ffc400 33%, white 33%, white 66%, #000000 66%, #000000 100%);
+            background-size: 100% 40px;
+            background-position: 0 0;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 2rem 0;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 2px solid var(--primary-orange);
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
+        }
+
+        .sidebar-logo img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 2px 4px rgba(255, 140, 0, 0.3));
+        }
+
+        .sidebar-logo h1 {
+            color: var(--primary-orange);
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+        }
+
+        .sidebar-logo p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 140, 0, 0.1);
+            color: var(--primary-orange);
+            border-left-color: var(--primary-orange);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+            width: calc(100% - 250px);
+        }
+
+        .header {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: var(--black);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary-orange);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+        }
+
+        .orders-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .orders-section h2 {
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: auto;
+        }
+
+        .orders-table thead {
+            background: var(--light-gray);
+        }
+
+        .orders-table th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--black);
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .orders-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .orders-table tr:hover {
+            background: var(--light-gray);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-preparing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-ready {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-orange);
+        }
+
+        .btn-secondary {
+            background: #666;
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: #555;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal-content h2 {
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .orders-table {
+                font-size: 0.9rem;
+            }
+
+            .orders-table th, .orders-table td {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../images/nayomi-logo.jpg" alt="Nayomi Logo">
+                <h1>Nayomi</h1>
+                <p>Belgian French Tacos</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="nav-link active" onclick="showDashboard()"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#orders" class="nav-link" onclick="showOrders()"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li><a href="#menu" class="nav-link" onclick="showMenu()"><i class="fas fa-utensils"></i> Menu</a></li>
+                <li><a href="#analytics" class="nav-link" onclick="showAnalytics()"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a href="#settings" class="nav-link" onclick="showSettings()"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span>Welcome, Admin</span>
+                    <i class="fas fa-user-circle" style="font-size: 1.5rem; color: var(--primary-orange);"></i>
+                </div>
+            </div>
+
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboardSection">
+                <!-- STATS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Orders Today</h3>
+                        <div class="value" id="totalOrders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pending Orders</h3>
+                        <div class="value" id="pendingOrders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <div class="value">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Order Value</h3>
+                        <div class="value">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- RECENT ORDERS -->
+                <div class="orders-section">
+                    <h2>Recent Orders</h2>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #999;">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER MODAL -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>Order Details</h2>
+            <div id="orderDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        // API BASE URL
+        const API_URL = 'http://localhost:5000/api';
+
+        // Load orders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+        });
+
+        // Load Orders
+        async function loadOrders() {
+            try {
+                const response = await fetch(`${API_URL}/orders`);
+                const orders = await response.json();
+                
+                displayOrders(orders);
+                updateStats(orders);
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                alert('Could not load orders. Make sure backend is running on port 5000');
+            }
+        }
+
+        // Display Orders in Table
+        function displayOrders(orders) {
+            const tbody = document.getElementById('ordersTableBody');
+            
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #999;">No orders yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.map(order => `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>${order.customerName}</td>
+                    <td>${order.customerPhone}</td>
+                    <td>${order.items.length} items</td>
+                    <td>$${order.total.toFixed(2)}</td>
+                    <td>
+                        <span class="status-badge status-${order.status}">
+                            ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="viewOrder(${order.id})">View</button>
+                            <button class="btn btn-secondary" onclick="updateOrderStatus(${order.id})">Update</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Update Stats
+        function updateStats(orders) {
+            const today = new Date().toDateString();
+            const todayOrders = orders.filter(o => new Date(o.createdAt).toDateString() === today);
+            const pendingOrders = orders.filter(o => o.status === 'pending');
+
+            document.getElementById('totalOrders').textContent = todayOrders.length;
+            document.getElementById('pendingOrders').textContent = pendingOrders.length;
+        }
+
+        // View Order Details
+        function viewOrder(orderId) {
+            // Fetch and display order details
+            console.log('Viewing order:', orderId);
+        }
+
+        // Update Order Status
+        async function updateOrderStatus(orderId) {
+            const statuses = ['pending', 'confirmed', 'preparing', 'ready', 'delivered'];
+            const newStatus = prompt('Enter new status: ' + statuses.join(', '));
+            
+            if (!newStatus || !statuses.includes(newStatus)) {
+                alert('Invalid status');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/orders/${orderId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (response.ok) {
+                    alert('Order updated successfully');
+                    loadOrders();
+                }
+            } catch (error) {
+                console.error('Error updating order:', error);
+            }
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('orderModal').classList.remove('active');
+        }
+
+        // Navigation
+        function showDashboard() {
+            updateNavigation('dashboard');
+        }
+
+        function showOrders() {
+            updateNavigation('orders');
+        }
+
+        function showMenu() {
+            updateNavigation('menu');
+        }
+
+        function showAnalytics() {
+            updateNavigation('analytics');
+        }
+
+        function showSettings() {
+            updateNavigation('settings');
+        }
+
+        function updateNavigation(section) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Refresh orders every 10 seconds
+        setInterval(loadOrders, 10000);
+    </script>
+</body>
+</html>

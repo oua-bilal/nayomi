@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nayomi - Belgian French Tacos Restaurant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER / NAVIGATION -->
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <img src="images/nayomi-logo.jpg" alt="Nayomi Logo" class="logo-img">
+                    <div>
+                        <span class="logo-text">Nayomi</span>
+                        <p class="logo-tagline">Frites belges & street food marocaine</p>
+                        <div class="country-flags">
+                            <span class="flag-chip flag-belgium">Belgique</span>
+                            <span class="flag-chip flag-morocco">Maroc</span>
+                        </div>
+                    </div>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link">Accueil</a>
+                    <a href="#menu" class="nav-link">Menu</a>
+                    <a href="#specials" class="nav-link">Promos</a>
+                    <a href="#reviews" class="nav-link">Avis</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                </nav>
+                <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="flag-chip flag-belgium">Belgique</span>
+                <span class="hero-badge-text">Frites belges authentiques, saveur marocaine premium</span>
+                <span class="flag-chip flag-morocco">Maroc</span>
+            </div>
+            <p class="hero-welcome">Hey ! Bienvenue chez Nayomi, votre pause street food belge-marocaine.</p>
+            <h1>Les vraies frites belges</h1>
+            <p class="tagline">Tacos, frites et saveurs belges premium</p>
+            <p class="hero-description">Découvrez nos recettes maison, croustillantes et généreuses, brassées pour la rue marocaine et l’esprit belge.</p>
+            <button class="cta-btn" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Voir le menu</button>
+        </div>
+    </section>
+
+    <!-- MENU SECTION WITH CATEGORIES -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Menu</h2>
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="all">Tous</button>
+                <button class="tab-btn" data-category="tacos">Tacos français</button>
+                <button class="tab-btn" data-category="sides">Frites & Accompagnements</button>
+                <button class="tab-btn" data-category="desserts">Desserts</button>
+                <button class="tab-btn" data-category="drinks">Boissons</button>
+            </div>
+
+            <!-- Food Items Grid -->
+            <div class="food-grid" id="foodGrid">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALS SECTION -->
+    <section class="specials-section" id="specials">
+        <div class="container">
+            <h2 class="section-title">Offres du jour</h2>
+            <p class="section-subtitle">Nos meilleures recommandations de tacos et combos réservées pour aujourd’hui.</p>
+            <div class="specials-grid" id="specialsGrid">
+                <!-- Specials will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- RESTAURANT INFO -->
+    <section class="info-section">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p><a href="https://www.instagram.com/nayomi.belgium.fries/in" target="_blank">16 publications</a></p>
+                    <p><a href="https://www.instagram.com/nayomi.belgium.fries/in" target="_blank">5 024 followers</a></p>
+                    <p><a href="https://www.instagram.com/nayomi.belgium.fries/in" target="_blank">1 suivi(e)</a></p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3>Nayomi</h3>
+                    <p>Restaurant belge</p>
+                    <p>Les vraies frites belges</p>
+                    <p>Saveurs généreuses, service rapide.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Contact</h3>
+                    <p>HAMRIA, près du cinema Camera</p>
+                    <p>Tél: +212 694 282 724</p>
+                    <p>WhatsApp: 06 94 43 70 27</p>
+                    <p>Fixe: 05 35 51 43 05</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Avis clients</h2>
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-form-wrapper">
+                    <h2>Contactez-nous</h2>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Votre téléphone" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Votre message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Envoyer</button>
+                    </form>
+                </div>
+
+                <div class="map-placeholder">
+                    <h2>Find Us - HAMRIA, près du cinema Camera</h2>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps?q=HAMRIA,+pr%C3%A8s+du+cinema+Camera&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nayomi</h3>
+                    <p>Belgian tacos & fries - Quality flavor</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <p><a class="footer-instagram" href="https://www.instagram.com/nayomi.belgium.fries/in" target="_blank"><i class="fab fa-instagram"></i> @nayomi.belgium.fries</a></p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/nayomi.belgium.fries/in" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Téléphone: +212 694 282 724</p>
+                    <p>Email: contact@nayomi.ma</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nayomi - Belgian Moroccan Street Food. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Votre commande</h2>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Passer à la commande</button>
+            <button class="clear-cart-btn" onclick="clearCart()">Vider le panier</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2>Confirmer votre commande</h2>
+                <button class="close-btn" onclick="closeCheckout()">&times;</button>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="customerName" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone (WhatsApp)</label>
+                    <input type="tel" id="customerPhone" placeholder="+212 6 94 43 70 27" required>
+                </div>
+                <div class="form-group">
+                    <label>Adresse</label>
+                    <input type="text" id="customerAddress" placeholder="Votre adresse de livraison" required>
+                </div>
+                <div class="form-group">
+                    <label>Instructions spéciales</label>
+                    <textarea id="customerNotes" placeholder="Demande spéciale ?" rows="3"></textarea>
+                </div>
+                <div class="order-summary">
+                    <h3>Résumé de la commande</h3>
+                    <div id="checkoutSummary"></div>
+                </div>
+                <button type="button" class="whatsapp-btn" onclick="sendToWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Confirmer via WhatsApp
+                </button>
+                <button type="button" class="cancel-btn" onclick="closeCheckout()">Annuler</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
